@@ -1,0 +1,73 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                    GIT COMMANDS - Quick Reference                            ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+⚠️  FIRST: Install Git from https://git-scm.com/download/win
+    Then RESTART your terminal!
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📋 STEP-BY-STEP COMMANDS:
+
+1️⃣  Configure Git (First time only):
+    
+    git config --global user.name "Your Name"
+    git config --global user.email "your.email@example.com"
+
+───────────────────────────────────────────────────────────────────────────────
+
+2️⃣  Navigate to your project:
+    
+    cd C:\Users\k\Downloads\hospital-appointment-pannel-main\hospital-appointment-pannel-main
+
+───────────────────────────────────────────────────────────────────────────────
+
+3️⃣  Initialize Git and commit:
+    
+    git init
+    git add .
+    git commit -m "Initial commit: Hospital Appointment Queue Management System"
+
+───────────────────────────────────────────────────────────────────────────────
+
+4️⃣  Connect to GitHub:
+    
+    git remote add origin https://github.com/saherkhanhhhh-jpg/smart-appointment-.git
+
+───────────────────────────────────────────────────────────────────────────────
+
+5️⃣  Push to GitHub:
+    
+    git branch -M main
+    git push -u origin main
+
+───────────────────────────────────────────────────────────────────────────────
+
+🔑 AUTHENTICATION:
+   When prompted for password, use a Personal Access Token:
+   
+   1. Go to: https://github.com/settings/tokens
+   2. Click "Generate new token (classic)"
+   3. Select "repo" scope
+   4. Copy the token
+   5. Use it as your password
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🎯 ALL COMMANDS IN ONE BLOCK (Copy & Paste):
+
+git config --global user.name "Your Name"
+git config --global user.email "your.email@example.com"
+cd C:\Users\k\Downloads\hospital-appointment-pannel-main\hospital-appointment-pannel-main
+git init
+git add .
+git commit -m "Initial commit: Hospital Appointment Queue Management System"
+git remote add origin https://github.com/saherkhanhhhh-jpg/smart-appointment-.git
+git branch -M main
+git push -u origin main
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📖 For detailed instructions: See INSTALL_GIT_AND_PUSH.md
+
+═══════════════════════════════════════════════════════════════════════════════

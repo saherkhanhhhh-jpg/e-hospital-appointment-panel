@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f8fb">
+  <meta name="description" content="Book an appointment at Eharkhan Hospital by department, doctor, date, and preferred time slot.">
+  <title>Book Appointment | Eharkhan Hospital</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="/" class="navbar-brand">
+        <span class="brand-icon" aria-hidden="true"></span>
+        Eharkhan Hospital
+      </a>
+      <button class="navbar-toggle" id="navbar-toggle" aria-label="Open navigation">Menu</button>
+      <ul class="navbar-links" id="navbar-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/book.html" class="active">Book Appointment</a></li>
+        <li><a href="/queue.html">Queue Status</a></li>
+        <li><a href="/admin/login.html" class="btn btn-outline btn-sm">Admin Login</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="booking-page">
+    <section class="page-banner">
+      <div class="container page-banner-grid">
+        <div class="page-banner-copy">
+          <div class="page-banner-kicker">Step-by-step appointment flow</div>
+          <h1>Schedule your visit with the same calm tone patients expect from a good hospital front desk.</h1>
+          <p>Choose a department, review available doctors, lock a slot, and receive your queue number without a phone call.</p>
+          <div class="page-summary-grid">
+            <div class="summary-tile">
+              <strong>Department first</strong>
+              <p>Guide patients through the care pathway before they reach scheduling.</p>
+            </div>
+            <div class="summary-tile">
+              <strong>Visible doctor choice</strong>
+              <p>Highlight consultants instead of hiding them behind a dropdown.</p>
+            </div>
+            <div class="summary-tile">
+              <strong>Queue confirmation</strong>
+              <p>Each completed booking returns a visit number the patient can track later.</p>
+            </div>
+          </div>
+        </div>
+        <div class="page-banner-visual">
+          <div class="visual-frame">
+            <img src="/img/atrium-scene.svg" alt="Illustrated hospital reception and seating area">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="booking-layout">
+        <div class="booking-card" id="booking-form">
+          <div class="section-subtitle">Booking Flow</div>
+          <h2>Reserve an appointment</h2>
+          <p class="mt-2 mb-4">The form keeps the existing API logic intact while presenting the process more clearly for mobile and desktop visitors.</p>
+
+          <div class="booking-steps">
+            <div class="step active" id="indicator-1">
+              <span class="step-num">1</span>
+              <span class="step-label">Department</span>
+            </div>
+            <div class="step-line" id="line-1"></div>
+            <div class="step" id="indicator-2">
+              <span class="step-num">2</span>
+              <span class="step-label">Doctor</span>
+            </div>
+            <div class="step-line" id="line-2"></div>
+            <div class="step" id="indicator-3">
+              <span class="step-num">3</span>
+              <span class="step-label">Date and Time</span>
+            </div>
+            <div class="step-line" id="line-3"></div>
+            <div class="step" id="indicator-4">
+              <span class="step-num">4</span>
+              <span class="step-label">Patient Details</span>
+            </div>
+          </div>
+
+          <div class="booking-step-content active" id="step-1">
+            <h3 class="mb-3">Select department</h3>
+            <div class="selection-grid" id="dept-grid">
+              <div class="spinner"></div>
+            </div>
+            <div class="booking-nav">
+              <div></div>
+              <button class="btn btn-primary" onclick="BookingApp.nextStep()">Continue</button>
+            </div>
+          </div>
+
+          <div class="booking-step-content" id="step-2">
+            <h3 class="mb-3">Select doctor</h3>
+            <div class="selection-grid" id="doctor-grid">
+              <p style="color:var(--text-muted)">Please select a department first.</p>
+            </div>
+            <div class="booking-nav">
+              <button class="btn btn-secondary" onclick="BookingApp.prevStep()">Back</button>
+              <button class="btn btn-primary" onclick="BookingApp.nextStep()">Continue</button>
+            </div>
+          </div>
+
+          <div class="booking-step-content" id="step-3">
+            <h3 class="mb-3">Choose date and time</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="appt-date">Appointment date</label>
+                <input type="date" class="form-control" id="appt-date">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="appt-time">Preferred time</label>
+                <select class="form-control" id="appt-time" aria-describedby="slot-help">
+                  <option value="">Pick a doctor and date first</option>
+                </select>
+                <p id="slot-help" class="form-hint">Time slots follow the doctor schedule configured in admin.</p>
+              </div>
+            </div>
+            <div class="booking-nav">
+              <button class="btn btn-secondary" onclick="BookingApp.prevStep()">Back</button>
+              <button class="btn btn-primary" onclick="BookingApp.nextStep()">Continue</button>
+            </div>
+          </div>
+
+          <div class="booking-step-content" id="step-4">
+            <h3 class="mb-3">Patient details</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="patient-name">Full name</label>
+                <input type="text" class="form-control" id="patient-name" placeholder="John Doe">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="patient-phone">Phone number</label>
+                <input type="tel" class="form-control" id="patient-phone" placeholder="+1 234 567 8900">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="patient-email">Email</label>
+              <input type="email" class="form-control" id="patient-email" placeholder="john@example.com">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="priority-label">Visit priority</label>
+              <select class="form-control" id="priority-label">
+                <option value="normal">Standard</option>
+                <option value="vip">VIP</option>
+                <option value="emergency">Emergency</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="patient-notes">Clinical notes</label>
+              <textarea class="form-control" id="patient-notes" placeholder="Symptoms, prior reports, or accessibility requirements..." rows="4"></textarea>
+            </div>
+            <div class="booking-nav">
+              <button class="btn btn-secondary" onclick="BookingApp.prevStep()">Back</button>
+              <button class="btn btn-primary" onclick="BookingApp.submit()" id="submit-booking-btn">Confirm booking</button>
+            </div>
+          </div>
+
+          <div class="booking-step-content" id="step-5">
+            <div class="booking-success">
+              <div class="success-icon" aria-hidden="true"></div>
+              <h2>Appointment booked</h2>
+              <p class="mt-2">Your queue number</p>
+              <div class="queue-badge" id="success-queue-num">#1</div>
+              <div class="mt-3" style="display:grid;gap:8px;color:var(--text-secondary);font-size:0.92rem;">
+                <p><strong id="success-doctor">-</strong></p>
+                <p><strong id="success-dept">-</strong></p>
+                <p><strong id="success-date">-</strong></p>
+              </div>
+              <div class="hero-actions mt-4" style="justify-content:center;">
+                <a href="/queue.html" class="btn btn-primary" id="success-track-link">Track Queue</a>
+                <a href="/book.html" class="btn btn-secondary">Book Another</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="card-flat booking-side-panel">
+          <div class="section-subtitle">Before Arrival</div>
+          <h3>Give patients a better sense of control before they step into the building.</h3>
+          <div class="visual-frame mt-3">
+            <img src="/img/care-team.svg" alt="Illustrated doctors standing together">
+          </div>
+          <ul class="mt-3">
+            <li>
+              <strong>Choose by specialty</strong>
+              <span>Patients see departments first, then the available doctors under each service line.</span>
+            </li>
+            <li>
+              <strong>Pick the slot with context</strong>
+              <span>The booking engine only offers times that match each doctor schedule.</span>
+            </li>
+            <li>
+              <strong>Leave with a queue number</strong>
+              <span>Once confirmed, the patient can switch to the live queue screen immediately.</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container card-flat footer-grid">
+      <div>
+        <h3>Eharkhan Hospital</h3>
+        <p class="mt-2">Digital appointment booking designed to feel more like a hospitality experience and less like paperwork.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/queue.html">Queue Status</a>
+        <a href="/admin/login.html">Admin Login</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

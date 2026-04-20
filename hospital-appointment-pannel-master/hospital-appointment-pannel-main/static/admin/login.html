@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f8fb">
+  <meta name="description" content="Admin login for the Eharkhan Hospital appointment and queue management dashboard.">
+  <title>Admin Login | Eharkhan Hospital</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="login-page">
+    <div class="container login-shell">
+      <section class="card-flat login-visual">
+        <div class="section-subtitle">Admin Access</div>
+        <h1>Run the hospital queue with a cleaner, more readable control surface.</h1>
+        <p class="mt-2">The dashboard keeps doctor rosters, departments, and live queue updates in one place. This redesign carries the same actions into a more polished operator interface.</p>
+        <div class="visual-frame mt-4">
+          <img src="/img/command-center.svg" alt="Illustrated admin queue command center">
+        </div>
+        <div class="login-note-list">
+          <div class="login-note">
+            <strong>Doctor management</strong>
+            <span>Add consultants, update specializations, and configure slot timing.</span>
+          </div>
+          <div class="login-note">
+            <strong>Department control</strong>
+            <span>Keep hospital service lines visible and editable for public booking.</span>
+          </div>
+          <div class="login-note">
+            <strong>Queue actions</strong>
+            <span>Switch visits between waiting, in-progress, completed, and cancelled.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="login-card">
+        <span class="brand-icon" aria-hidden="true"></span>
+        <h2>Admin login</h2>
+        <p class="mt-2" style="margin-bottom:28px;">Sign in to manage appointments, doctors, and live queue activity.</p>
+
+        <div class="login-error" id="login-error"></div>
+
+        <form id="login-form" autocomplete="off">
+          <div class="form-group">
+            <label class="form-label" for="login-username">Username</label>
+            <input type="text" class="form-control" id="login-username" placeholder="Enter username" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="login-password">Password</label>
+            <input type="password" class="form-control" id="login-password" placeholder="Enter password" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg" id="login-submit-btn" style="width:100%;margin-top:8px;">Sign In</button>
+        </form>
+
+        <div class="login-note-list">
+          <div class="login-note">
+            <strong>Default demo login</strong>
+            <span>Username: admin</span>
+            <span>Password: admin123</span>
+          </div>
+        </div>
+
+        <p style="margin-top:24px;font-size:0.88rem;color:var(--text-muted);">
+          <a href="/">Back to public site</a>
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

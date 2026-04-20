@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f8fb">
+  <meta name="description" content="Admin dashboard for managing doctors, departments, and queue operations at Eharkhan Hospital.">
+  <title>Admin Dashboard | Eharkhan Hospital</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="admin-layout" id="admin-app">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-icon" aria-hidden="true"></span>
+        Eharkhan Admin
+      </div>
+      <ul class="sidebar-nav">
+        <li><a href="#" data-panel="dashboard" class="active"><span class="nav-icon">DB</span> Dashboard</a></li>
+        <li><a href="#" data-panel="doctors"><span class="nav-icon">DR</span> Doctors</a></li>
+        <li><a href="#" data-panel="departments"><span class="nav-icon">DP</span> Departments</a></li>
+        <li><a href="#" data-panel="queue"><span class="nav-icon">QU</span> Queue</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <p style="font-size:0.82rem;color:rgba(255,255,255,0.72);margin-bottom:8px;">Signed in as <strong id="admin-username" style="color:#fff;">Admin</strong></p>
+        <button class="btn btn-secondary btn-sm" onclick="AdminApp.logout()" style="width:100%;" id="logout-btn">Logout</button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <button class="btn btn-secondary btn-icon" id="sidebar-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">Menu</button>
+
+      <div class="admin-header">
+        <div>
+          <div class="section-subtitle">Operations Dashboard</div>
+          <h1 id="panel-title">Dashboard</h1>
+        </div>
+        <a href="/" class="btn btn-secondary btn-sm">Back to Site</a>
+      </div>
+
+      <section class="dashboard-hero">
+        <div class="card-flat admin-hero-panel">
+          <div class="section-subtitle">Daily Command</div>
+          <h2>Queue, staffing, and department updates in one control surface.</h2>
+          <p class="mt-2">The admin side keeps the same backend actions while presenting them in a more structured layout for daily operators.</p>
+          <div class="hero-actions mt-4">
+            <button class="btn btn-primary btn-sm" onclick="AdminApp.showPanel('queue')">Open Queue Panel</button>
+            <button class="btn btn-secondary btn-sm" onclick="AdminApp.showPanel('doctors')">Manage Doctors</button>
+          </div>
+        </div>
+        <div class="visual-frame">
+          <img src="/img/command-center.svg" alt="Illustrated dashboard and queue management scene">
+        </div>
+      </section>
+
+      <div class="admin-panel active" id="panel-dashboard">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon teal">AP</div>
+            <div class="stat-value" id="stat-total">0</div>
+            <div class="stat-label">Today's Appointments</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon amber">WT</div>
+            <div class="stat-value" id="stat-waiting">0</div>
+            <div class="stat-label">Waiting</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon blue">IP</div>
+            <div class="stat-value" id="stat-progress">0</div>
+            <div class="stat-label">In Progress</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon emerald">DN</div>
+            <div class="stat-value" id="stat-completed">0</div>
+            <div class="stat-label">Completed</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon purple">DR</div>
+            <div class="stat-value" id="stat-doctors">0</div>
+            <div class="stat-label">Active Doctors</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon rose">DP</div>
+            <div class="stat-value" id="stat-depts">0</div>
+            <div class="stat-label">Departments</div>
+          </div>
+        </div>
+
+        <div class="card-flat">
+          <h3>How to use this view</h3>
+          <p class="mt-2">Switch to doctors to maintain staff listings, departments to edit the public care map, and queue to run the real-time patient flow for the day.</p>
+        </div>
+      </div>
+
+      <div class="admin-panel" id="panel-doctors">
+        <div class="panel-header">
+          <h2>All Doctors</h2>
+          <button class="btn btn-primary btn-sm" onclick="AdminApp.openDoctorModal()" id="add-doctor-btn">Add Doctor</button>
+        </div>
+        <div class="data-table-wrapper">
+          <table class="data-table" id="doctors-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Specialization</th>
+                <th>Department</th>
+                <th>Phone</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="doctor-tbody">
+              <tr><td colspan="6" class="text-center" style="padding:40px;color:var(--text-muted)"><div class="spinner"></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="admin-panel" id="panel-departments">
+        <div class="panel-header">
+          <h2>All Departments</h2>
+          <button class="btn btn-primary btn-sm" onclick="AdminApp.openDeptModal()" id="add-dept-btn">Add Department</button>
+        </div>
+        <div class="data-table-wrapper">
+          <table class="data-table" id="depts-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Floor</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="dept-tbody">
+              <tr><td colspan="5" class="text-center" style="padding:40px;color:var(--text-muted)"><div class="spinner"></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="admin-panel" id="panel-queue">
+        <div class="panel-header">
+          <h2>Today's Queue</h2>
+          <span class="live-indicator">
+            <span class="live-dot"></span>
+            Auto refreshing
+          </span>
+        </div>
+        <div class="data-table-wrapper">
+          <table class="data-table" id="queue-table">
+            <thead>
+              <tr>
+                <th>Queue</th>
+                <th>Patient</th>
+                <th>Doctor</th>
+                <th>Department</th>
+                <th>Time</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="queue-tbody">
+              <tr><td colspan="8" class="text-center" style="padding:40px;color:var(--text-muted)"><div class="spinner"></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="doctor-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="doctor-modal-title">Add Doctor</h3>
+        <button class="modal-close" onclick="AdminApp.closeDoctorModal()">X</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="doctor-name">Full Name</label>
+            <input type="text" class="form-control" id="doctor-name" placeholder="Dr. Jane Smith">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="doctor-spec">Specialization</label>
+            <input type="text" class="form-control" id="doctor-spec" placeholder="Cardiologist">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="doctor-dept">Department</label>
+          <select class="form-control dept-select" id="doctor-dept"></select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="doctor-phone">Phone</label>
+            <input type="tel" class="form-control" id="doctor-phone" placeholder="555-0100">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="doctor-email">Email</label>
+            <input type="email" class="form-control" id="doctor-email" placeholder="doctor@clinic.com">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="doctor-avail">Availability</label>
+          <select class="form-control" id="doctor-avail">
+            <option value="Available">Available</option>
+            <option value="Unavailable">Unavailable</option>
+            <option value="On Leave">On Leave</option>
+          </select>
+        </div>
+        <p class="form-hint" style="margin-bottom:12px;">Public booking schedule</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="doctor-slot-min">Slot length (min)</label>
+            <input type="number" class="form-control" id="doctor-slot-min" min="5" max="120" value="15">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="doctor-avg-consult">Average consult (min)</label>
+            <input type="number" class="form-control" id="doctor-avg-consult" min="5" max="120" value="15">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="doctor-work-start">Work start</label>
+            <input type="text" class="form-control" id="doctor-work-start" placeholder="09:00" pattern="[0-9]{1,2}:[0-9]{2}">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="doctor-work-end">Work end</label>
+            <input type="text" class="form-control" id="doctor-work-end" placeholder="17:00" pattern="[0-9]{1,2}:[0-9]{2}">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="AdminApp.closeDoctorModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="AdminApp.saveDoctor()" id="save-doctor-btn">Save Doctor</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="dept-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="dept-modal-title">Add Department</h3>
+        <button class="modal-close" onclick="AdminApp.closeDeptModal()">X</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label" for="dept-name">Department Name</label>
+          <input type="text" class="form-control" id="dept-name" placeholder="Cardiology">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="dept-desc">Description</label>
+          <textarea class="form-control" id="dept-desc" placeholder="Brief description..." rows="3"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="dept-floor">Floor / Location</label>
+          <input type="text" class="form-control" id="dept-floor" placeholder="1st Floor">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="AdminApp.closeDeptModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="AdminApp.saveDept()" id="save-dept-btn">Save Department</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

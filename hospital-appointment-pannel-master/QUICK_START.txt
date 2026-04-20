@@ -1,0 +1,21 @@
+HOSPITAL APPOINTMENT PANEL - QUICK START
+
+Use one of these options from:
+C:\Users\sahib\Downloads\hospital-appointment-pannel-master
+
+1. Easiest:
+   Run start-website.cmd
+
+2. From PowerShell:
+   .\start-website.cmd
+
+3. From Python:
+   .\.venv\Scripts\python.exe hospital-appointment-pannel-master\run.py
+
+The website opens at:
+http://127.0.0.1:5000
+
+Notes:
+- You do not need to activate the virtual environment first.
+- Do not run PowerShell commands inside the Python >>> prompt.
+- Keep the server window open while using the site.

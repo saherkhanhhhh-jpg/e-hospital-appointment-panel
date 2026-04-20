@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f8fb">
+  <meta name="description" content="Eharkhan Hospital helps patients book appointments, meet doctors faster, and track queues in real time.">
+  <title>Eharkhan Hospital | Calmer Visits, Faster Care</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar" id="main-navbar">
+    <div class="container">
+      <a href="/" class="navbar-brand">
+        <span class="brand-icon" aria-hidden="true"></span>
+        Eharkhan Hospital
+      </a>
+      <button class="navbar-toggle" id="navbar-toggle" aria-label="Open navigation">Menu</button>
+      <ul class="navbar-links" id="navbar-links">
+        <li><a href="/" class="active">Home</a></li>
+        <li><a href="/book.html">Book Appointment</a></li>
+        <li><a href="/queue.html">Queue Status</a></li>
+        <li><a href="/admin/login.html" class="btn btn-outline btn-sm">Admin Login</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="page-shell">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-chip"><span class="dot" aria-hidden="true"></span> Smart arrival planning for modern hospital visits</div>
+          <h1>Hospital booking with a calmer front desk, sharper queue flow, and doctors patients can actually find on time.</h1>
+          <p>Reserve a slot online, watch the live queue before you leave home, and walk into a cleaner, more predictable care journey.</p>
+          <div class="hero-actions">
+            <a href="/book.html" class="btn btn-primary btn-lg" id="hero-book-btn">Book Appointment</a>
+            <a href="/queue.html" class="btn btn-secondary btn-lg" id="hero-queue-btn">View Live Queue</a>
+          </div>
+          <div class="hero-stat-chips">
+            <div class="hero-stat-chip">
+              <strong>Live queue board</strong>
+              <span>Updated throughout the day</span>
+            </div>
+            <div class="hero-stat-chip">
+              <strong>Doctor-led departments</strong>
+              <span>Visible before booking starts</span>
+            </div>
+            <div class="hero-stat-chip">
+              <strong>Shorter waiting room time</strong>
+              <span>Arrive closer to your turn</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="visual-frame hero-frame">
+            <img src="/img/hospital-hero.svg" alt="Illustrated view of the hospital building and arrival lane">
+          </div>
+          <div class="floating-panel">
+            <strong>Digital front desk</strong>
+            <span>Appointments, arrivals, and queue visibility in one place</span>
+          </div>
+          <div class="visual-badge">
+            <strong>Designed for faster visits</strong>
+            <span>Book online, monitor the board, and enter with context</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="stats-bar" id="home-stats" aria-live="polite">
+        <div class="stat-item">
+          <div class="stat-number" id="stat-appts-today">-</div>
+          <div class="stat-label">Appointments today</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" id="stat-docs-live">-</div>
+          <div class="stat-label">Active doctors</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" id="stat-depts-live">-</div>
+          <div class="stat-label">Departments</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" id="stat-done-live">-</div>
+          <div class="stat-label">Completed today</div>
+        </div>
+      </div>
+      <div class="trust-ribbon mt-4">
+        <div class="trust-pill">
+          <strong>Online intake</strong>
+          <p>Patients can choose the department, doctor, and slot before arriving.</p>
+        </div>
+        <div class="trust-pill">
+          <strong>Queue awareness</strong>
+          <p>Families can watch progress instead of waiting at the desk for updates.</p>
+        </div>
+        <div class="trust-pill">
+          <strong>Admin control</strong>
+          <p>Doctors, departments, and queue states stay manageable from one dashboard.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+        <div class="section-subtitle">Patient Experience</div>
+        <h2>Built to make hospital flow feel intentional instead of crowded.</h2>
+        <div class="feature-grid mt-4">
+          <article class="card feature-card">
+            <div class="card-icon">01</div>
+            <h3>Appointment flow with less friction</h3>
+            <p>Department selection, doctor discovery, and time-slot confirmation stay in one clean booking journey.</p>
+          </article>
+          <article class="card feature-card">
+            <div class="card-icon">02</div>
+            <h3>Real-time visibility for the waiting room</h3>
+            <p>The public queue board shows who is being served, who is next, and how long the line still looks.</p>
+          </article>
+          <article class="card feature-card">
+            <div class="card-icon">03</div>
+            <h3>Staff tools that mirror the ground reality</h3>
+            <p>Admins can update queue states, doctor schedules, and department structure without changing the patient-facing flow.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container doctor-showcase">
+        <div class="card-flat">
+          <div class="section-subtitle">Care Team</div>
+          <h2>Show doctors with confidence, not as hidden names inside a form.</h2>
+          <p class="mt-2">This section pulls from your live doctor data and presents each consultant with clearer presence, specialty context, and a more premium visual treatment.</p>
+          <div class="visual-frame mt-4">
+            <img src="/img/care-team.svg" alt="Illustrated team of hospital doctors">
+          </div>
+        </div>
+        <div class="doctor-showcase-grid" id="home-doctors-grid" aria-live="polite">
+          <div class="card-flat"><div class="spinner"></div><p class="loading-text">Loading doctors...</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+        <div class="section-subtitle">Inside The Campus</div>
+        <h2>A brighter interface for patients outside the hospital and staff inside it.</h2>
+        <div class="campus-grid mt-4">
+          <article class="card campus-card">
+            <div class="visual-frame">
+              <img src="/img/atrium-scene.svg" alt="Illustrated hospital waiting and reception area">
+            </div>
+            <h3>Reception, waiting, and arrivals</h3>
+            <p>The public side now looks more like a premium healthcare brand and less like a utility page.</p>
+          </article>
+          <article class="card campus-card">
+            <div class="visual-frame">
+              <img src="/img/command-center.svg" alt="Illustrated admin operations and queue management area">
+            </div>
+            <h3>Operations and queue command</h3>
+            <p>Admins still get the same controls, but the layout can now support a cleaner information hierarchy.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="container page-section">
+      <div class="cta-band">
+        <div class="cta-grid">
+          <div>
+            <div class="section-subtitle" style="color:#fff;">Ready To Launch</div>
+            <h2>Use the live booking flow now and see the redesigned queue experience in action.</h2>
+            <p class="mt-2">Patients can start with booking. Staff can log into the admin side to update doctors, departments, and queue states.</p>
+          </div>
+          <div class="hero-actions" style="margin-top:0;">
+            <a href="/book.html" class="btn btn-secondary btn-lg" id="cta-book-btn">Start Booking</a>
+            <a href="/queue.html" class="btn btn-secondary btn-lg">Open Queue Board</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container card-flat footer-grid">
+      <div>
+        <h3>Eharkhan Hospital</h3>
+        <p class="mt-2">A hospital appointment and queue experience designed to reduce uncertainty for patients and clutter for staff.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/book.html">Book Appointment</a>
+        <a href="/queue.html">Queue Status</a>
+        <a href="/admin/login.html">Admin Login</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async function () {
+      const statMap = {
+        appointments_today: document.getElementById('stat-appts-today'),
+        doctors: document.getElementById('stat-docs-live'),
+        departments: document.getElementById('stat-depts-live'),
+        completed_today: document.getElementById('stat-done-live')
+      };
+      const doctorGrid = document.getElementById('home-doctors-grid');
+      const doctorArt = [
+        '/img/doctor-portrait-1.svg',
+        '/img/doctor-portrait-2.svg',
+        '/img/doctor-portrait-3.svg',
+        '/img/doctor-portrait-4.svg'
+      ];
+
+      try {
+        const statsRes = await fetch('/api/public/stats');
+        if (statsRes.ok) {
+          const stats = await statsRes.json();
+          Object.keys(statMap).forEach(function (key) {
+            if (statMap[key]) statMap[key].textContent = stats[key] != null ? stats[key] : '-';
+          });
+        }
+      } catch (err) {}
+
+      try {
+        const doctorRes = await fetch('/api/doctors');
+        if (!doctorRes.ok) throw new Error('Doctors request failed');
+        const doctors = await doctorRes.json();
+        if (!doctorGrid) return;
+        if (!doctors.length) {
+          doctorGrid.innerHTML = '<div class="card-flat"><p>No doctors are available yet. Add doctors from the admin dashboard to populate this section.</p></div>';
+          return;
+        }
+        doctorGrid.innerHTML = doctors.slice(0, 4).map(function (doctor, index) {
+          const art = doctorArt[index % doctorArt.length];
+          const specialty = doctor.specialization || 'Consultant';
+          const dept = doctor.department_name || 'Hospital Care';
+          const availability = doctor.availability || 'Available';
+          return '' +
+            '<article class="doctor-card">' +
+              '<div class="doctor-card-media"><img src="' + art + '" alt="' + specialty + ' doctor portrait"></div>' +
+              '<div>' +
+                '<div class="doctor-card-role">' + escapeHtml(dept) + '</div>' +
+                '<div class="doctor-card-name">' + escapeHtml(doctor.name) + '</div>' +
+                '<p class="doctor-card-note">' + escapeHtml(specialty) + '</p>' +
+                '<div class="doctor-card-tags">' +
+                  '<span>' + escapeHtml(availability) + '</span>' +
+                  '<span>Live booking</span>' +
+                '</div>' +
+              '</div>' +
+            '</article>';
+        }).join('');
+      } catch (err) {
+        if (doctorGrid) {
+          doctorGrid.innerHTML = '<div class="card-flat"><p>Doctor cards could not be loaded right now.</p></div>';
+        }
+      }
+    });
+  </script>
+</body>
+</html>
